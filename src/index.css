@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 神秘紫色主题 - 适合算命解梦 */
+    --background: 260 20% 12%;
+    --foreground: 260 15% 90%;
+    --card: 260 25% 18%;
+    --card-foreground: 260 15% 95%;
+    --popover: 260 25% 15%;
+    --popover-foreground: 260 15% 90%;
+    --primary: 270 80% 65%;
+    --primary-foreground: 260 20% 10%;
+    --secondary: 260 20% 25%;
+    --secondary-foreground: 260 15% 85%;
+    --muted: 260 20% 20%;
+    --muted-foreground: 260 15% 70%;
+    --accent: 280 70% 55%;
+    --accent-foreground: 260 20% 10%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 260 15% 95%;
+    --border: 260 20% 25%;
+    --input: 260 20% 20%;
+    --ring: 270 80% 65%;
+    --radius: 0.75rem;
+    
+    /* 渐变和阴影效果 */
+    --gradient-mystic: linear-gradient(135deg, hsl(270, 80%, 65%), hsl(280, 70%, 55%));
+    --gradient-night: linear-gradient(180deg, hsl(260, 25%, 18%), hsl(260, 20%, 12%));
+    --shadow-mystic: 0 10px 30px -10px hsl(270, 80%, 65% / 0.3);
+    --shadow-glow: 0 0 40px hsl(280, 70%, 55% / 0.4);
+  }
+
+  .dark {
+    --background: 260 20% 12%;
+    --foreground: 260 15% 90%;
+    --card: 260 25% 18%;
+    --card-foreground: 260 15% 95%;
+    --popover: 260 25% 15%;
+    --popover-foreground: 260 15% 90%;
+    --primary: 270 80% 65%;
+    --primary-foreground: 260 20% 10%;
+    --secondary: 260 20% 25%;
+    --secondary-foreground: 260 15% 85%;
+    --muted: 260 20% 20%;
+    --muted-foreground: 260 15% 70%;
+    --accent: 280 70% 55%;
+    --accent-foreground: 260 20% 10%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 260 15% 95%;
+    --border: 260 20% 25%;
+    --input: 260 20% 20%;
+    --ring: 270 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: radial-gradient(circle at center, hsl(260, 25%, 18%) 0%, hsl(260, 20%, 12%) 100%);
+    min-height: 100vh;
+  }
+}
+
+/* 自定义动画和效果 */
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-float-delay {
+    animation: float 4s ease-in-out infinite;
+    animation-delay: calc(var(--delay) * 1s);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(270, 80%, 65% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(270, 80%, 65% / 0.6);
+  }
+}
